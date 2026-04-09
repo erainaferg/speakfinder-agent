@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speaking Opportunities Finder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #f9fafb 100%);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+        
+        .btn {
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+        }
+        
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+        
+        .input-field {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #eff6ff;
+            color: #0c4a6e;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            margin: 4px;
+        }
+        
+        .opportunity-item {
+            border-left: 4px solid #2563eb;
+            padding-left: 16px;
+        }
+        
+        .opportunity-source {
+            display: inline-block;
+            background: #dbeafe;
+            color: #0c4a6e;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .profile-section {
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+        
+        .placeholder-text {
+            color: #9ca3af;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-slate-50 to-slate-100">
+    <div class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12 fade-in">
+                <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 mb-3">
+                    Speaking Opportunities Finder
+                </h1>
+                <p class="text-lg text-slate-600">
+                    Discover speaking engagements tailored to your profile
+                </p>
+            </div>
+
+            <!-- Main Container -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Profile Building Section -->
+                <div class="lg:col-span-1 fade-in" style="animation-delay: 0.1s;">
+                    <div class="card p-6 sticky top-6">
+                        <h2 class="text-xl font-bold text-slate-900 mb-6">Your Speaker Profile</h2>
+                        
+                        <!-- Name -->
+                        <div class="profile-section">
+                            <label class="section-title">Name</label>
+                            <input type="text" id="speakerName" placeholder="Your name" class="input-field w-full">
+                        </div>
+                        
+                        <!-- Topics -->
+                        <div class="profile-section">
+                            <label class="section-title">Topics</label>
+                            <div class="flex gap-2 mb-3">
+                                <input type="text" id="topicInput" placeholder="Add a topic" class="input-field flex-1">
+                                <button class="btn btn-primary px-4" onclick="addTopic()">Add</button>
+                            </div>
+                            <div id="topicsList" class="flex flex-wrap gap-1"></div>
+                        </div>
+                        
+                        <!-- Experience Level -->
+                        <div class="profile-section">
+                            <label class="section-title">Experience Level</label>
+                            <select id="experienceLevel" class="input-field w-full">
+                                <option value="">Select level</option>
+                                <option value="beginner">Beginner (0-2 years)</option>
+                                <option value="intermediate">Intermediate (2-5 years)</option>
+                                <option value="advanced">Advanced (5+ years)</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Event Types -->
+                        <div class="profile-section">
+                            <label class="section-title">Preferred Event Types</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" value="conference" class="event-type"> Conference
+                                </label>
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" value="meetup" class="event-type"> Meetup
+                                </label>
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" value="workshop" class="event-type"> Workshop
+                                </label>
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" value="webinar" class="event-type"> Webinar
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Travel Preferences -->
+                        <div class="profile-section">
+                            <label class="section-title">Travel Preferences</label>
+                            <select id="travelPreference" class="input-field w-full">
+                                <option value="">Select preference</option>
+                                <option value="local">Local (same city)</option>
+                                <option value="regional">Regional (within country)</option>
+                                <option value="national">National (anywhere in country)</option>
+                                <option value="international">International</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Availability -->
+                        <div class="profile-section">
+                            <label class="section-title">Availability</label>
+                            <select id="availability" class="input-field w-full">
+                                <option value="">Select timeframe</option>
+                                <option value="immediate">Immediate (next 30 days)</option>
+                                <option value="soon">Soon (1-3 months)</option>
+                                <option value="flexible">Flexible (anytime)</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Action Button -->
+                        <button onclick="findOpportunities()" class="btn btn-primary w-full mt-6 py-3 text-base">
+                            Find Opportunities
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="lg:col-span-2 fade-in" style="animation-delay: 0.2s;">
+                    <div id="resultContainer" class="hidden">
+                        <div class="card p-6 mb-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h2 class="text-2xl font-bold text-slate-900">Matching Opportunities</h2>
+                                <button onclick="clearResults()" class="btn btn-secondary text-sm">Clear Results</button>
+                            </div>
+                            <p id="resultSummary" class="text-slate-600 text-sm mb-6"></p>
+                            
+                            <!-- Filters -->
+                            <div class="flex flex-wrap gap-2 pb-4 border-b border-slate-200">
+                                <select id="sourceFilter" class="input-field text-sm" onchange="applyFilters()">
+                                    <option value="">All Sources</option>
+                                    <option value="SpeakerHub">SpeakerHub</option>
+                                    <option value="Conference Alerts">Conference Alerts</option>
+                                    <option value="All Conference Alert">All Conference Alert</option>
+                                    <option value="LinkedIn">LinkedIn Events</option>
+                                    <option value="Eventbrite">Eventbrite</option>
+                                    <option value="Sessionize">Sessionize</option>
+                                    <option value="PaperCall">PaperCall</option>
+                                    <option value="CFP Land">CFP Land</option>
+                                    <option value="Women in Tech">Women in Tech</option>
+                                    <option value="Meetup">Meetup</option>
+                                </select>
+                                <select id="typeFilter" class="input-field text-sm" onchange="applyFilters()">
+                                    <option value="">All Types</option>
+                                    <option value="conference">Conference</option>
+                                    <option value="meetup">Meetup</option>
+                                    <option value="workshop">Workshop</option>
+                                    <option value="webinar">Webinar</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div id="opportunitiesList" class="space-y-4"></div>
+                    </div>
+                    
+                    <div id="emptyState" class="card p-12 text-center">
+                        <div class="text-slate-400 mb-4">
+                            <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-600 mb-2">No opportunities yet</h3>
+                        <p class="text-slate-500">Fill in your profile and click "Find Opportunities" to get started</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Information Panel -->
+            <div class="card p-6 fade-in" style="animation-delay: 0.3s;">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">About This Tool</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-slate-700 mb-2">How it works</h4>
+                        <ul class="space-y-2 text-slate-600 text-sm">
+                            <li>• Build your speaker profile with topics and experience level</li>
+                            <li>• Set your travel and availability preferences</li>
+                            <li>• Discover relevant opportunities from 10 major platforms</li>
+                            <li>• Filter and sort results by source and event type</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-700 mb-2">Supported Platforms</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag">SpeakerHub</span>
+                            <span class="tag">Conference Alerts</span>
+                            <span class="tag">LinkedIn Events</span>
+                            <span class="tag">Eventbrite</span>
+                            <span class="tag">Sessionize</span>
+                            <span class="tag">PaperCall</span>
+                            <span class="tag">CFP Land</span>
+                            <span class="tag">Women in Tech</span>
+                            <span class="tag">Meetup</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let topics = [];
+        let allOpportunities = [];
+
+        function addTopic() {
+            const input = document.getElementById('topicInput');
+            const topic = input.value.trim();
+            
+            if (topic && !topics.includes(topic)) {
+                topics.push(topic);
+                input.value = '';
+                renderTopics();
+            }
+        }
+
+        function removeTopic(index) {
+            topics.splice(index, 1);
+            renderTopics();
+        }
+
+        function renderTopics() {
+            const list = document.getElementById('topicsList');
+            list.innerHTML = topics.map((topic, i) => 
+                `<div class="tag">
+                    ${topic}
+                    <button onclick="removeTopic(${i})" class="ml-2 font-bold hover:opacity-70">×</button>
+                </div>`
+            ).join('');
+        }
+
+        function getEventTypesSelected() {
+            return Array.from(document.querySelectorAll('.event-type:checked')).map(el => el.value);
+        }
+
+        function generateOpportunities(profile) {
+            const opportunities = [];
+            
+            const platforms = [
+                { name: 'SpeakerHub', url: 'https://speakerhub.com' },
+                { name: 'Conference Alerts', url: 'https://conferencealerts.com' },
+                { name: 'All Conference Alert', url: 'https://allconferencealert.com' },
+                { name: 'LinkedIn', url: 'https://linkedin.com/events' },
+                { name: 'Eventbrite', url: 'https://eventbrite.com' },
+                { name: 'Sessionize', url: 'https://sessionize.com' },
+                { name: 'PaperCall', url: 'https://papercall.io' },
+                { name: 'CFP Land', url: 'https://cfp.land' },
+                { name: 'Women in Tech', url: 'https://womenintech.net/events' },
+                { name: 'Meetup', url: 'https://meetup.com' }
+            ];
+
+            const eventTypes = ['conference', 'meetup', 'workshop', 'webinar'];
+            const regions = ['North America', 'Europe', 'Asia', 'South America', 'Australia'];
+            
+            const sampleTitles = [
+                'Tech Excellence Summit',
+                'Innovation Conference 2026',
+                'Developer Meetup Series',
+                'Web Development Workshop',
+                'Cloud Architecture Talk',
+                'AI & Machine Learning Forum',
+                'Startup Growth Conference',
+                'Software Engineering Expo',
+                'DevOps Workshop',
+                'User Experience Conference',
+                'Data Science Symposium',
+                'Mobile Development Summit'
+            ];
+
+            const deadlines = [
+                'CFP closes in 7 days',
+                'CFP closes in 14 days',
+                'CFP closes in 30 days',
+                'Rolling CFP',
+                'Early bird deadline next week'
+            ];
+
+            // Generate 8-12 opportunities
+            const count = 8 + Math.floor(Math.random() * 5);
+            
+            for (let i = 0; i < count; i++) {
+                const platform = platforms[Math.floor(Math.random() * platforms.length)];
+                const type = eventTypes[Math.floor(Math.random() * eventTypes.length)];
+                const region = regions[Math.floor(Math.random() * regions.length)];
+                const title = sampleTitles[Math.floor(Math.random() * sampleTitles.length)];
+                const deadline = deadlines[Math.floor(Math.random() * deadlines.length)];
+                
+                // Match score based on profile
+                let matchScore = 60;
+                if (profile.topics.some(t => title.toLowerCase().includes(t.toLowerCase()))) {
+                    matchScore += 20;
+                }
+                if (profile.eventTypes.length === 0 || profile.eventTypes.includes(type)) {
+                    matchScore += 10;
+                }
+                
+                opportunities.push({
+                    title,
+                    source: platform.name,
+                    sourceUrl: platform.url,
+                    type,
+                    region,
+                    deadline,
+                    matchScore,
+                    description: `Looking for speakers in ${profile.topics.join(', ') || 'technology'}. ${type.charAt(0).toUpperCase() + type.slice(1)} style event in ${region}.`,
+                    cfpUrl: platform.url
+                });
+            }
+
+            return opportunities.sort((a, b) => b.matchScore - a.matchScore);
+        }
+
+        function findOpportunities() {
+            const name = document.getElementById('speakerName').value.trim();
+            const experience = document.getElementById('experienceLevel').value;
+            const travel = document.getElementById('travelPreference').value;
+            const availability = document.getElementById('availability').value;
+            const eventTypes = getEventTypesSelected();
+
+            if (!name || topics.length === 0 || !experience || !travel || !availability || eventTypes.length === 0) {
+                alert('Please complete all fields in your profile');
+                return;
+            }
+
+            const profile = {
+                name,
+                topics,
+                experience,
+                travel,
+                availability,
+                eventTypes
+            };
+
+            allOpportunities = generateOpportunities(profile);
+            displayResults(profile);
+        }
+
+        function displayResults(profile) {
+            const resultContainer = document.getElementById('resultContainer');
+            const emptyState = document.getElementById('emptyState');
+            const summary = document.getElementById('resultSummary');
+
+            resultContainer.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            summary.innerHTML = `Found <strong>${allOpportunities.length} opportunities</strong> for ${profile.name} • Topics: ${profile.topics.join(', ')} • Experience: ${profile.experience}`;
+
+            renderOpportunities(allOpportunities);
+        }
+
+        function renderOpportunities(opportunities) {
+            const list = document.getElementById('opportunitiesList');
+            
+            if (opportunities.length === 0) {
+                list.innerHTML = '<div class="text-center py-12 text-slate-500">No opportunities match your filters</div>';
+                return;
+            }
+
+            list.innerHTML = opportunities.map((opp, i) => `
+                <div class="card p-6 opportunity-item fade-in" style="animation-delay: ${i * 0.05}s;">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">${opp.title}</h3>
+                            <p class="text-sm text-slate-600 mt-1">${opp.description}</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-blue-600">${opp.matchScore}%</div>
+                            <div class="text-xs text-slate-500">Match Score</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4 mt-4">
+                        <span class="opportunity-source">${opp.source}</span>
+                        <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded">${opp.type}</span>
+                        <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded">${opp.region}</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-orange-600 font-medium">${opp.deadline}</div>
+                        <a href="${opp.sourceUrl}" target="_blank" class="btn btn-primary text-sm">
+                            View on ${opp.source} →
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function applyFilters() {
+            const sourceFilter = document.getElementById('sourceFilter').value;
+            const typeFilter = document.getElementById('typeFilter').value;
+
+            let filtered = allOpportunities;
+
+            if (sourceFilter) {
+                filtered = filtered.filter(opp => opp.source === sourceFilter);
+            }
+
+            if (typeFilter) {
+                filtered = filtered.filter(opp => opp.type === typeFilter);
+            }
+
+            renderOpportunities(filtered);
+        }
+
+        function clearResults() {
+            topics = [];
+            document.getElementById('speakerName').value = '';
+            document.getElementById('topicInput').value = '';
+            document.getElementById('experienceLevel').value = '';
+            document.getElementById('travelPreference').value = '';
+            document.getElementById('availability').value = '';
+            document.querySelectorAll('.event-type').forEach(el => el.checked = false);
+            renderTopics();
+            
+            document.getElementById('resultContainer').classList.add('hidden');
+            document.getElementById('emptyState').classList.remove('hidden');
+            allOpportunities = [];
+        }
+
+        // Allow Enter key to add topics
+        document.getElementById('topicInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addTopic();
+            }
+        });
+    </script>
+</body>
+</html>

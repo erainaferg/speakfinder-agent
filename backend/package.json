@@ -1,0 +1,19 @@
+{
+  "name": "speaking-opportunities-agent",
+  "version": "1.0.0",
+  "description": "Agent for finding speaking opportunities across multiple platforms",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "speaking",
+    "opportunities",
+    "conferences",
+    "speaker",
+    "agent"
+  ],
+  "author": "",
+  "license": "MIT"
+}
